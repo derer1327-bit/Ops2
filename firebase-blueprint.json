@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public non-PII profile fields for an OpslyDesk user.",
+      "type": "object",
+      "properties": {
+        "uid": {"type": "string", "maxLength": 128},
+        "displayName": {"type": "string", "maxLength": 120},
+        "department": {"type": "string", "maxLength": 80},
+        "avatarUrl": {"type": "string", "maxLength": 512},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and contact details for an OpslyDesk user.",
+      "type": "object",
+      "properties": {
+        "uid": {"type": "string", "maxLength": 128},
+        "email": {"type": "string", "format": "email", "maxLength": 160},
+        "phone": {"type": "string", "maxLength": 40},
+        "jobTitle": {"type": "string", "maxLength": 100},
+        "defaultOrgId": {"type": "string", "maxLength": 128},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Enterprise ITSM tenant organization.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "name": {"type": "string", "maxLength": 140},
+        "slug": {"type": "string", "maxLength": 120},
+        "planId": {"type": "string", "enum": ["starter", "growth", "enterprise"]},
+        "ownerUid": {"type": "string", "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "name", "slug", "planId", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Membership and RBAC role assignment within a workspace.",
+      "type": "object",
+      "properties": {
+        "uid": {"type": "string", "maxLength": 128},
+        "name": {"type": "string", "maxLength": 120},
+        "email": {"type": "string", "format": "email", "maxLength": 160},
+        "roleId": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "itsm_admin",
+            "it_manager",
+            "service_desk_manager",
+            "service_desk_agent",
+            "it_technician",
+            "asset_manager",
+            "change_manager",
+            "approver",
+            "employee",
+            "auditor"
+          ]
+        },
+        "team": {"type": "string", "maxLength": 80},
+        "department": {"type": "string", "maxLength": 80},
+        "activeSeat": {"type": "boolean"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["uid", "name", "email", "roleId", "team", "activeSeat", "createdAt", "updatedAt"]
+    },
+    "TicketRecord": {
+      "title": "TicketRecord",
+      "description": "ITSM Incident or Service Ticket record.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "ticketNumber": {"type": "string", "maxLength": 40},
+        "subject": {"type": "string", "maxLength": 240},
+        "description": {"type": "string", "maxLength": 8000},
+        "kind": {"type": "string", "enum": ["incident", "request", "problem", "change", "inquiry"]},
+        "category": {"type": "string", "maxLength": 80},
+        "team": {"type": "string", "maxLength": 80},
+        "status": {"type": "string", "enum": ["open", "in_progress", "waiting", "resolved", "closed", "cancelled"]},
+        "priority": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+        "requesterUid": {"type": "string", "maxLength": 128},
+        "requesterEmail": {"type": "string", "maxLength": 160},
+        "slaFlag": {"type": "string", "enum": ["on_track", "at_risk", "breached", "met", "paused"]},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "subject", "kind", "status", "priority", "requesterUid", "createdAt", "updatedAt"]
+    },
+    "ServiceRequestRecord": {
+      "title": "ServiceRequestRecord",
+      "description": "Service catalog request with approval workflow state.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "catalogItemId": {"type": "string", "maxLength": 64},
+        "catalogItemName": {"type": "string", "maxLength": 160},
+        "requesterUid": {"type": "string", "maxLength": 128},
+        "requesterEmail": {"type": "string", "maxLength": 160},
+        "department": {"type": "string", "maxLength": 80},
+        "status": {"type": "string", "enum": ["submitted", "approved", "provisioning", "fulfilled", "rejected"]},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "catalogItemId", "catalogItemName", "requesterUid", "status", "createdAt", "updatedAt"]
+    },
+    "AssetRecord": {
+      "title": "AssetRecord",
+      "description": "Tracked IT hardware, software license, or infrastructure asset.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "assetCode": {"type": "string", "maxLength": 64},
+        "name": {"type": "string", "maxLength": 160},
+        "type": {"type": "string", "maxLength": 64},
+        "serialOrTag": {"type": "string", "maxLength": 100},
+        "ownerUid": {"type": "string", "maxLength": 128},
+        "ownerName": {"type": "string", "maxLength": 120},
+        "department": {"type": "string", "maxLength": 80},
+        "status": {"type": "string", "maxLength": 40},
+        "location": {"type": "string", "maxLength": 120},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "name", "type", "serialOrTag", "ownerUid", "status", "createdAt", "updatedAt"]
+    },
+    "ProblemRecord": {
+      "title": "ProblemRecord",
+      "description": "ITSM Problem & Known Error record.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "title": {"type": "string", "maxLength": 240},
+        "status": {"type": "string", "enum": ["investigating", "root_cause", "known_error", "resolved"]},
+        "priority": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+        "rootCause": {"type": "string", "maxLength": 4000},
+        "workaround": {"type": "string", "maxLength": 4000},
+        "ownerUid": {"type": "string", "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "title", "status", "priority", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "ChangeRecord": {
+      "title": "ChangeRecord",
+      "description": "ITSM Change Management record with CAB approvals.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "title": {"type": "string", "maxLength": 240},
+        "changeType": {"type": "string", "enum": ["standard", "normal", "emergency"]},
+        "risk": {"type": "string", "enum": ["low", "medium", "high"]},
+        "status": {"type": "string", "enum": ["pending_approval", "approved", "scheduled", "implemented", "rejected"]},
+        "requesterUid": {"type": "string", "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "title", "changeType", "risk", "status", "requesterUid", "createdAt", "updatedAt"]
+    },
+    "KnowledgeArticleRecord": {
+      "title": "KnowledgeArticleRecord",
+      "description": "Internal KB article used for troubleshooting and AI RAG.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "title": {"type": "string", "maxLength": 200},
+        "category": {"type": "string", "maxLength": 80},
+        "summary": {"type": "string", "maxLength": 500},
+        "content": {"type": "string", "maxLength": 20000},
+        "status": {"type": "string", "enum": ["draft", "pending_approval", "approved", "expired", "archived"]},
+        "authorUid": {"type": "string", "maxLength": 128},
+        "helpfulCount": {"type": "integer"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "title", "category", "content", "status", "authorUid", "createdAt", "updatedAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "In-app and multi-channel alert record.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "recipientUid": {"type": "string", "maxLength": 128},
+        "type": {"type": "string", "enum": ["sla_warning", "ticket_assigned", "approval_request", "asset_alert", "change_notice", "system"]},
+        "title": {"type": "string", "maxLength": 180},
+        "message": {"type": "string", "maxLength": 1000},
+        "read": {"type": "boolean"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "recipientUid", "type", "title", "message", "read", "createdAt", "updatedAt"]
+    },
+    "AiConversationRecord": {
+      "title": "AiConversationRecord",
+      "description": "AI Support Assistant conversation session.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "userUid": {"type": "string", "maxLength": 128},
+        "title": {"type": "string", "maxLength": 180},
+        "escalated": {"type": "boolean"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "userUid", "title", "escalated", "createdAt", "updatedAt"]
+    },
+    "AiFeedbackRecord": {
+      "title": "AiFeedbackRecord",
+      "description": "Helpful / Not Helpful rating on an AI Support Assistant message.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "userUid": {"type": "string", "maxLength": 128},
+        "conversationId": {"type": "string", "maxLength": 128},
+        "rating": {"type": "string", "enum": ["helpful", "not_helpful"]},
+        "createdAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "userUid", "conversationId", "rating", "createdAt"]
+    },
+    "AuditLogRecord": {
+      "title": "AuditLogRecord",
+      "description": "Immutable operational and AI activity audit entry.",
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 128},
+        "actorUid": {"type": "string", "maxLength": 128},
+        "actorName": {"type": "string", "maxLength": 120},
+        "module": {"type": "string", "maxLength": 80},
+        "entityId": {"type": "string", "maxLength": 128},
+        "action": {"type": "string", "maxLength": 80},
+        "summary": {"type": "string", "maxLength": 500},
+        "createdAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["id", "actorUid", "actorName", "module", "entityId", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {"$ref": "#/entities/UserPublic"},
+      "description": "Non-PII public user profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {"$ref": "#/entities/UserPrivate"},
+      "description": "Isolated PII (email, phone, jobTitle) readable only by owner or system admin."
+    },
+    "/workspaces/{orgId}": {
+      "schema": {"$ref": "#/entities/Workspace"},
+      "description": "Organization tenant workspace root document."
+    },
+    "/workspaces/{orgId}/members/{memberUid}": {
+      "schema": {"$ref": "#/entities/WorkspaceMember"},
+      "description": "Authoritative workspace membership and RBAC role assignments."
+    },
+    "/workspaces/{orgId}/tickets/{ticketId}": {
+      "schema": {"$ref": "#/entities/TicketRecord"},
+      "description": "Incident and service desk tickets scoped to the workspace."
+    },
+    "/workspaces/{orgId}/serviceRequests/{requestId}": {
+      "schema": {"$ref": "#/entities/ServiceRequestRecord"},
+      "description": "Service catalog requests and approval states."
+    },
+    "/workspaces/{orgId}/assets/{assetId}": {
+      "schema": {"$ref": "#/entities/AssetRecord"},
+      "description": "IT asset inventory and CMDB configuration items."
+    },
+    "/workspaces/{orgId}/problems/{problemId}": {
+      "schema": {"$ref": "#/entities/ProblemRecord"},
+      "description": "Problem records, RCA, and known errors."
+    },
+    "/workspaces/{orgId}/changes/{changeId}": {
+      "schema": {"$ref": "#/entities/ChangeRecord"},
+      "description": "Change requests, CAB approvals, and maintenance windows."
+    },
+    "/workspaces/{orgId}/knowledgeArticles/{articleId}": {
+      "schema": {"$ref": "#/entities/KnowledgeArticleRecord"},
+      "description": "Knowledge base articles with approval workflow and AI RAG indexing."
+    },
+    "/workspaces/{orgId}/notifications/{notificationId}": {
+      "schema": {"$ref": "#/entities/NotificationRecord"},
+      "description": "User-scoped SLA warnings, assignment alerts, and approval notices."
+    },
+    "/workspaces/{orgId}/aiConversations/{conversationId}": {
+      "schema": {"$ref": "#/entities/AiConversationRecord"},
+      "description": "User-scoped AI Support Assistant conversation logs."
+    },
+    "/workspaces/{orgId}/aiFeedback/{feedbackId}": {
+      "schema": {"$ref": "#/entities/AiFeedbackRecord"},
+      "description": "User-scoped feedback on AI Support Assistant responses."
+    },
+    "/workspaces/{orgId}/auditLogs/{auditId}": {
+      "schema": {"$ref": "#/entities/AuditLogRecord"},
+      "description": "Append-only operational and security audit trail."
+    }
+  }
+}

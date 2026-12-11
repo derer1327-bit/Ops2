@@ -1,0 +1,6 @@
+{
+  "name": "OpslyDesk",
+  "description": "Enterprise IT Service Management (ITSM) platform for incidents, service requests, automated SLAs, IT assets, changes, CMDB, knowledge base, and AI support.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

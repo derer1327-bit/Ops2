@@ -1,0 +1,9 @@
+# Local secrets for `npx wrangler dev` (copy to .dev.vars and never commit .dev.vars)
+# Upstream Node/Cloud Run origin running server.ts (leave blank for static-edge standalone mode)
+ORIGIN_API_URL=http://127.0.0.1:3000
+
+# Shared secret matching server.ts SLA_CRON_SECRET for scheduled 5-minute SLA cron sweeps
+SLA_CRON_SECRET=replace-with-random-cron-secret
+
+# Optional Gemini API key for standalone edge RAG inference (/api/ai/edge-rag)
+GEMINI_API_KEY=

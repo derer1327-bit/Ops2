@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opslydesk-itsm",
+  "main": "worker.ts",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/auth/callback/*", "/ws", "/healthz"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "vars": {
+    "APP_ENV": "cloudflare-edge"
+  }
+  // Optional bindings when enabling edge persistence or upstream origin proxying:
+  // Configure secrets via `npx wrangler secret put <KEY>` or `.dev.vars` locally:
+  //   - ORIGIN_API_URL  (e.g. https://your-backend.run.app — proxies /api/*, /auth/callback/*, /ws)
+  //   - SLA_CRON_SECRET (shared secret for POST /api/sla/cron triggered by the 5-min Cron)
+  //   - GEMINI_API_KEY  (for standalone edge AI assistant fallback at POST /api/ai/edge-rag)
+  //
+  // "kv_namespaces": [
+  //   { "binding": "OPSLY_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }
+  // ]
+}
